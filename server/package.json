@@ -1,0 +1,16 @@
+{
+  "name": "weekly-checkpoint4-backend",
+  "version": "1.0.0",
+  "description": "Secure student registration Express backend with JWT auth",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,0 +1,167 @@
+{
+	"info": {
+		"_postman_id": "da5d8e78-9e6b-4f90-87a2-7fa3452264c8",
+		"name": "Weekly Checkpoint 4 - School Students Portal",
+		"description": "API collection for testing and verifying the School Students Registration application backend, complete with automated JWT token handling and route protection validations.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Student Registration",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Dhruv Patel\",\n  \"email\": \"dhruv@school.edu\",\n  \"contactNumber\": \"0771234567\",\n  \"gender\": \"Male\",\n  \"password\": \"securePassword123\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"register"
+					]
+				},
+				"description": "Endpoint for registering new student profiles. Enforces duplicate email prevention, data validation, and hashes the student password using bcryptjs."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Student Login (Get JWT Token)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Check if response is successful and contains the JWT token",
+							"pm.test(\"Status code is 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"JWT Token received in response\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.token).to.not.be.undefined;",
+							"    ",
+							"    // Automatically save token into collection variables!",
+							"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+							"    console.log(\"[Postman Helper] Token captured and bound to collection: \" + jsonData.token);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"dhruv@school.edu\",\n  \"password\": \"securePassword123\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"login"
+					]
+				},
+				"description": "Authenticates student credentials, performs secure password comparison, and yields a signed JSON Web Token (JWT) encapsulating student profile claims."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Get Student Profile (Protected Route)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{jwt_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/student/profile",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"student",
+						"profile"
+					]
+				},
+				"description": "A protected endpoint that validates authorization headers using custom JWT verification middleware. Extracts claims from the token and resolves the matching student's full profile (hiding the password hash)."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Get Profile - Rejected (Invalid Token)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "invalid_or_expired_jwt_placeholder",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/student/profile",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"student",
+						"profile"
+					]
+				},
+				"description": "Tests route protection by providing an invalid token, expecting a 403 Forbidden payload back from the server middleware."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

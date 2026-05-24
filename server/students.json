@@ -1,0 +1,20 @@
+[
+  {
+    "id": "std_1779658273575",
+    "name": "Tanveer",
+    "email": "tanveer1122@gmail.com",
+    "contactNumber": "02245678",
+    "gender": "Male",
+    "password": "$2b$10$YmhB2YkqLeTcCtveyPJLgOKrSP4x0W//rxZVgcABS9Roqkj84qBoi",
+    "registeredAt": "2026-05-24T21:31:13.575Z"
+  },
+  {
+    "id": "std_1779659564599",
+    "name": "Dhruv Garg",
+    "email": "dhruv@gmail.com",
+    "contactNumber": "0771234567",
+    "gender": "Male",
+    "password": "$2b$10$Mp4sDDcGXpyQBVdRaFgIde9OFl3wMz4kxJfby/ymA5RCcBp5oyof2",
+    "registeredAt": "2026-05-24T21:52:44.599Z"
+  }
+]
